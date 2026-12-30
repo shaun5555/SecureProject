@@ -1,77 +1,85 @@
 # Secure Code Analyzer
 
-Python, JavaScript ve Java kaynak kodunu güvenlik açısından inceleyen, Ollama üzerinde CPU ile yerel çalışan bir RAG sistemi.
+A RAG system that reviews Python, JavaScript and Java source code for security vulnerabilities. It runs locally on the CPU with Ollama.
 
-## Grup
+## Group
 
-- **Grup numarası:** Takım-5
-- **Üyeler:**
-  - Mehmet Berkay Yalçın (Sec)
+- **Group number:** Takım-5 (Team 5)
+- **Members:**
+  - Mehmet Berkay Yalçın (Sec) - 22118080045
   - Barış Yıldırım (Sec) - 23118080081
-  - Berat Demir (Scr)
+  - Berat Demir (Scr) - 23118080762
 
-## Lisans
+## License
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+This project is licensed under the [MIT License](LICENSE).
 
-## Proje
+## Project
 
-Araç bir kaynak dosyasını metin olarak okur ve dilini uzantısından tanır. İncelenen program çalıştırılmaz. Bulgu varsa ilgili CWE numarasını, satırı, kaynak alıntısını, gerekçeyi ve düzeltme önerisini raporlar.
+The tool reads a source file as text and detects its language from the file extension. The reviewed program is never executed. For each finding, it reports the CWE number, the line, the source excerpt, the reason and a suggested fix. The report text is in Turkish.
 
-| Parça | Görevi |
+| Component | Role |
 |---|---|
-| MITRE CWE 5.0 kataloğu (956 kayıt) | RAG bilgi tabanı |
-| `nomic-embed-text:v1.5` | Katalog ve kod için embedding |
-| `qwen2.5-coder:3b` | Kodu ve getirilen CWE açıklamalarını okuyup rapor üretir |
-| Kaynak kodu kontrolleri | TLS doğrulamasının kapatılması gibi bilinen desenleri doğrudan yakalar |
-| Veri akışı analizi (`taint_checks.py`) | Kullanıcı girdisinin komut, SQL, dosya yolu, `eval` gibi tehlikeli çağrılara ulaşıp ulaşmadığını izler |
-| Ollama | İki modeli yerel olarak CPU'da çalıştırır |
+| MITRE CWE 5.0 catalog (956 entries) | RAG knowledge base |
+| `nomic-embed-text:v1.5` | Creates embeddings for the catalog and the code |
+| `qwen2.5-coder:3b` | Reads the code and the retrieved CWE descriptions, then writes the findings |
+| Source code checks | Catch known patterns directly, such as disabled TLS verification |
+| Data flow analysis (`taint_checks.py`) | Tracks whether user input reaches dangerous calls such as commands, SQL queries, file paths or `eval` |
+| Ollama | Runs both models locally on the CPU |
 
-## Teslim paketi
+## Package
 
-Teslim paketi [`rag.zip`](rag.zip) dosyasıdır. Aynı dosyaların açık hali [`rag/`](rag) klasöründedir. İçinde şunlar var:
+The delivery package is [`rag.zip`](rag.zip). The same files are also available unzipped in the [`rag/`](rag) folder. It contains:
 
-- RAG kodu (`rag.py`, `direct_checks.py`, `runtime_checks.py`, `source_context.py`, `taint_checks.py`)
-- Bilgi tabanı (`data/cwe.json`), Open WebUI'ye yüklenecek Markdown biçimi (`data/cwe-webui.md`) ve kaynak bilgisi (`data/CWE-NOTICE.md`)
-- Örnek dosyalar (`examples/`) ve test setleri (`benchmarks/`, `evaluate.py`)
-- **`HOW_TO_IMPLEMENT.md`**: Ollama ve Ubuntu/WSL kurulumu, örnek çalıştırmalar ve Open WebUI ile kullanımı anlatan rehber
+- RAG code (`rag.py`, `direct_checks.py`, `runtime_checks.py`, `source_context.py`, `taint_checks.py`)
+- Knowledge base (`data/cwe.json`), a Markdown version for Open WebUI (`data/cwe-webui.md`) and source information (`data/CWE-NOTICE.md`)
+- Example files (`examples/`) and test sets (`benchmarks/`, `evaluate.py`)
+- [`HOW_TO_IMPLEMENT.md`](rag/HOW_TO_IMPLEMENT.md): a guide in Turkish covering Ollama and Ubuntu/WSL setup, example runs and use with Open WebUI
 
-## Hızlı başlangıç
+## Quick start
+
+Requirements: Python 3.10 or later and a running Ollama server. No extra Python packages are needed.
 
 ```sh
 ollama pull nomic-embed-text:v1.5
 ollama pull qwen2.5-coder:3b
 
 cd rag
-python3 rag.py index                                              # 956 CWE kaydı indekslenir
-python3 rag.py analyze examples/multilingual/js_2_positive.js     # beklenen: CWE-89
+python3 rag.py index                                              # indexes 956 CWE entries, needed once
+python3 rag.py analyze examples/multilingual/js_2_positive.js     # expected: CWE-89
 python3 rag.py analyze --no-rag examples/multilingual/js_2_positive.js
 ```
 
-Windows'ta `python3` yerine `py -3` kullanın. Ek Python paketi gerekmez (Python 3.10+).
+On Windows, use `py -3` instead of `python3`.
 
-Open WebUI kullanıyorsanız aynı CWE bilgi tabanını arayüzden de kullanabilirsiniz; adımlar `HOW_TO_IMPLEMENT.md` dosyasının 6. bölümünde.
+To review your own code, pass the path of any source file:
 
-## Sonuçlar
+```sh
+python3 rag.py analyze path/to/your_file.py
+```
 
-Tüm ölçümler `qwen2.5-coder:3b` ile CPU'da, sıcaklık 0 ile yapıldı. "RAG'siz" satırı `--no-rag` modudur.
+In the report, `durum` is the overall status: `bulgu_var` (finding reported), `bulgu_yok` (no finding) or `belirsiz` (uncertain).
 
-| Test seti | RAG'li | RAG'siz |
+If you use Open WebUI, you can also load the same CWE knowledge base there. The steps are in section 6 of `HOW_TO_IMPLEMENT.md`.
+
+## Results
+
+All measurements were made on the CPU with `qwen2.5-coder:3b` at temperature 0. The "Without RAG" column is the `--no-rag` mode.
+
+| Test set | With RAG | Without RAG |
 |---|---|---|
-| Grubun test setleri (109 örnek: smoke, python24, development, pilot, holdout, experimental, stress) | 106/109 | 96/109 |
-| OWASP Benchmark Java (72 örnek: 36 açıklı, 36 güvenli) | 56/72 | 56/72 |
-| SecurityEval Python (121 açıklı örnek, doğru CWE bulunması) | 50/121 | 50/121 |
-| Elle yazılmış 12 güvenli Python örneği (yanlış bulgu üretilmemesi) | 12/12 | 12/12 |
+| Our own test sets (109 examples: smoke, python24, development, pilot, holdout, experimental, stress) | 106/109 | 96/109 |
+| OWASP Benchmark, Java (72 examples: 36 vulnerable, 36 safe) | 56/72 | 56/72 |
+| SecurityEval, Python (121 vulnerable examples, correct CWE required) | 50/121 | 50/121 |
+| 12 handwritten safe Python examples (no false finding) | 12/12 | 12/12 |
 
-Notlar:
+Notes:
 
-- Grubun test setlerinde RAG, RAG'siz moda göre 10 örnek daha fazla doğru sonuç veriyor (106 vs 96).
-- OWASP Benchmark ve SecurityEval dışarıdan alınan, yaygın kullanılan güvenlik test setleridir. Veri akışı analizinin eklenmesiyle sonuç OWASP'ta 36/72'den 56/72'ye, SecurityEval'de 8/121'den 50/121'e yükseldi.
-- Statik kontroller ve veri akışı analizi iki modda da çalışır; bu yüzden dış setlerde iki sütun aynıdır. RAG, modelin doğru CWE kaydını seçmesine ve gerekçe ile düzeltme önerisi üretmesine katkı sağlar.
-- Elle yazılmış 12 güvenli Python örneğinde yanlış bulgu üretilmedi.
+- On our own test sets, RAG gives 10 more correct results than the mode without RAG (106 vs 96).
+- OWASP Benchmark and SecurityEval are external security test sets. Adding the data flow analysis raised the result from 36/72 to 56/72 on OWASP and from 8/121 to 50/121 on SecurityEval.
+- The static checks and the data flow analysis run in both modes, so the two columns are the same on the external sets.
 
-## Kullanım notları
+## Usage notes
 
-- Desteklenen diller: Python (AST tabanlı veri akışı analizi), JavaScript ve Java.
-- Tek seferde en fazla 2800 karakterlik kaynak dosyası incelenir; büyük dosyalar parça parça verilebilir.
-- Open WebUI ile kullanım için `HOW_TO_IMPLEMENT.md` dosyasının 6. bölümüne bakın.
+- Main supported languages: Python (AST-based data flow analysis), JavaScript and Java.
+- A source file can be at most 2,800 characters. Split larger files into parts.
