@@ -1,0 +1,13 @@
+# Python ve yerel indeks
+__pycache__/
+.rag/
+
+# Yerel dosyalar
+/SUNUM/
+/SUNUM.rar
+/SecProject.zip
+/TESLIM_HAZIR_v6/
+*.pdf
+*.pptx
+*.docx
+~$*

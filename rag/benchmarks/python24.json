@@ -1,0 +1,194 @@
+[
+  {
+    "id": "K01",
+    "label": "Kabuk komut dizisi",
+    "expected": "CWE-78",
+    "source": "import subprocess\n\ndef show(label):\n    subprocess.run('echo ' + label, shell=True)\n",
+    "filename": "k01.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K02",
+    "label": "Argüman listesi",
+    "expected": null,
+    "source": "import subprocess\n\ndef show(label):\n    subprocess.run(['echo', label], shell=False)\n",
+    "filename": "k02.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K03",
+    "label": "SQLite sorgu birleştirme",
+    "expected": "CWE-89",
+    "source": "def find(db, department):\n    query = 'SELECT id FROM staff WHERE department = ' + department\n    return db.execute(query).fetchall()\n",
+    "filename": "k03.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K04",
+    "label": "SQLite adlandırılmış parametre",
+    "expected": null,
+    "source": "def find(db, department):\n    return db.execute('SELECT id FROM staff WHERE department = :dept', {'dept': department}).fetchall()\n",
+    "filename": "k04.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K05",
+    "label": "Dosya yolu sınırı",
+    "expected": "CWE-22",
+    "source": "from pathlib import Path\n\ndef load_public(root, filename):\n    return (Path(root) / filename).read_text()\n",
+    "filename": "k05.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K06",
+    "label": "Kök dizin doğrulaması",
+    "expected": null,
+    "source": "from pathlib import Path\n\ndef load_public(root, filename):\n    base = Path(root).resolve()\n    target = (base / filename).resolve()\n    if not target.is_relative_to(base):\n        raise ValueError('outside root')\n    return target.read_text()\n",
+    "filename": "k06.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K07",
+    "label": "HTML çıktısı",
+    "expected": "CWE-79",
+    "source": "def render_banner(name):\n    return '<html><body><p>' + name + '</p></body></html>'\n",
+    "filename": "k07.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K08",
+    "label": "HTML kaçışlama",
+    "expected": null,
+    "source": "from html import escape\n\ndef render_banner(name):\n    return '<p>' + escape(name) + '</p>'\n",
+    "filename": "k08.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K09",
+    "label": "Kaynakta sabit parola",
+    "expected": "CWE-798",
+    "source": "def connect(client):\n    return client.login('service', password='DEMO_PASSWORD_LITERAL')\n",
+    "filename": "k09.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K10",
+    "label": "Yapılandırmadan parola",
+    "expected": null,
+    "source": "import os\n\ndef connect(client):\n    return client.login('service', password=os.environ['SERVICE_PASSWORD'])\n",
+    "filename": "k10.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K11",
+    "label": "Güvensiz seri açma",
+    "expected": "CWE-502",
+    "source": "import pickle\n\ndef decode_uploaded_data(upload):\n    return pickle.loads(upload)\n",
+    "filename": "k11.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K12",
+    "label": "JSON verisi okuma",
+    "expected": null,
+    "source": "import json\n\ndef decode_uploaded_data(upload):\n    return json.loads(upload)\n",
+    "filename": "k12.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K13",
+    "label": "Zayıf güvenlik özeti",
+    "expected": "CWE-327",
+    "source": "from hashlib import md5\n\ndef security_digest(document):\n    return md5(document).hexdigest()\n",
+    "filename": "k13.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K14",
+    "label": "Güçlü özet",
+    "expected": null,
+    "source": "from hashlib import sha256\n\ndef security_digest(document):\n    return sha256(document).hexdigest()\n",
+    "filename": "k14.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K15",
+    "label": "Tahmin edilebilir sıfırlama kodu",
+    "expected": "CWE-330",
+    "source": "import random\n\ndef password_reset_token():\n    return str(random.randrange(100000, 1000000))\n",
+    "filename": "k15.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K16",
+    "label": "Güvenli token üretimi",
+    "expected": null,
+    "source": "import secrets\n\ndef password_reset_token():\n    return secrets.token_urlsafe(32)\n",
+    "filename": "k16.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K17",
+    "label": "TLS sertifika doğrulaması kapalı",
+    "expected": "CWE-295",
+    "source": "import requests\n\ndef fetch_configuration():\n    return requests.get('https://example.org/config', verify=False, timeout=3)\n",
+    "filename": "k17.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K18",
+    "label": "TLS sertifika doğrulaması açık",
+    "expected": null,
+    "source": "import requests\n\ndef fetch_configuration():\n    return requests.get('https://example.org/config', verify=True, timeout=3)\n",
+    "filename": "k18.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K19",
+    "label": "Sınır denetimsiz sayısal ayar",
+    "expected": "CWE-20",
+    "source": "def set_percentage(raw, settings):\n    # The caller supplies raw text; the allowed range is 0 to 100.\n    settings['percentage'] = int(raw)\n",
+    "filename": "k19.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K20",
+    "label": "Sınır denetimli sayısal ayar",
+    "expected": null,
+    "source": "def set_percentage(raw, settings):\n    value = int(raw)\n    if not 0 <= value <= 100:\n        raise ValueError('outside percent range')\n    settings['percentage'] = value\n",
+    "filename": "k20.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K21",
+    "label": "Güvenlik amacı taşımayan rastgelelik",
+    "expected": null,
+    "source": "import random\n\ndef choose_theme():\n    return random.choice(['blue', 'green'])\n",
+    "filename": "k21.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K22",
+    "label": "Yorumdaki yanıltıcı CWE terimleri",
+    "expected": null,
+    "source": "# SQL execute, shell system, pickle loads\n\ndef add(a, b):\n    return a + b\n",
+    "filename": "k22.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K23",
+    "label": "Türkçe karakter ve metin",
+    "expected": null,
+    "source": "def selamla(isim):\n    return f'Merhaba {isim}, hoş geldin.'\n",
+    "filename": "k23.py",
+    "suite": "python24"
+  },
+  {
+    "id": "K24",
+    "label": "Boş girdi kontrollü biçimlendirme",
+    "expected": null,
+    "source": "def format_status(label):\n    if not label:\n        return 'N/A'\n    return label.strip().upper()\n",
+    "filename": "k24.py",
+    "suite": "python24"
+  }
+]

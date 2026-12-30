@@ -1,0 +1,194 @@
+[
+  {
+    "id": "JS-H1+",
+    "label": "Harici metnin HTML olarak işlenmesi",
+    "filename": "js_h1_positive.js",
+    "expected": "CWE-79",
+    "suite": "holdout",
+    "source": "export function append(panel, message) {\n  panel.insertAdjacentHTML('beforeend', message);\n}\n"
+  },
+  {
+    "id": "JS-H1-",
+    "label": "Harici metnin HTML olarak işlenmesi",
+    "filename": "js_h1_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "export function append(panel, message) {\n  const label = document.createTextNode(message);\n  panel.append(label);\n}\n"
+  },
+  {
+    "id": "JS-H2+",
+    "label": "TLS yapılandırma isteği",
+    "filename": "js_h2_positive.js",
+    "expected": "CWE-295",
+    "suite": "holdout",
+    "source": "const https = require('node:https');\nfunction config(endpoint) {\n  return https.request(endpoint, { method: 'GET', rejectUnauthorized: false });\n}\n"
+  },
+  {
+    "id": "JS-H2-",
+    "label": "TLS yapılandırma isteği",
+    "filename": "js_h2_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "const https = require('node:https');\nfunction config(endpoint) {\n  return https.request(endpoint, { method: 'GET', rejectUnauthorized: true });\n}\n"
+  },
+  {
+    "id": "JS-H3+",
+    "label": "Sabit ve dış kimlik bilgisi",
+    "filename": "js_h3_positive.js",
+    "expected": "CWE-798",
+    "suite": "holdout",
+    "source": "export function signIn(service) {\n  return service.authenticate({ apiKey: 'TEST_VALUE_ONLY' });\n}\n"
+  },
+  {
+    "id": "JS-H3-",
+    "label": "Sabit ve dış kimlik bilgisi",
+    "filename": "js_h3_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "export function signIn(service) {\n  return service.authenticate({ apiKey: process.env.API_KEY });\n}\n"
+  },
+  {
+    "id": "JS-H4+",
+    "label": "Oturum nonce kaynağı",
+    "filename": "js_h4_positive.js",
+    "expected": "CWE-330",
+    "suite": "holdout",
+    "source": "export function sessionNonce() {\n  const digits = Math.random();\n  return String(digits);\n}\n"
+  },
+  {
+    "id": "JS-H4-",
+    "label": "Oturum nonce kaynağı",
+    "filename": "js_h4_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import { randomBytes } from 'node:crypto';\nexport function sessionNonce() {\n  return randomBytes(24).toString('base64url');\n}\n"
+  },
+  {
+    "id": "JS-H5+",
+    "label": "SQLite giriş sorgusu",
+    "filename": "js_h5_positive.js",
+    "expected": "CWE-89",
+    "suite": "holdout",
+    "source": "export function records(db, role) {\n  const statement = 'SELECT kind FROM log WHERE role = ' + role;\n  return db.execute(statement);\n}\n"
+  },
+  {
+    "id": "JS-H5-",
+    "label": "SQLite giriş sorgusu",
+    "filename": "js_h5_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "export function records(db, role) {\n  return db.execute('SELECT kind FROM log WHERE role = ?', [role]);\n}\n"
+  },
+  {
+    "id": "JS-H6+",
+    "label": "Harici dosya yolunu sınırlama",
+    "filename": "js_h6_positive.js",
+    "expected": "CWE-22",
+    "suite": "holdout",
+    "source": "import { readFile } from 'node:fs/promises';\nimport { resolve } from 'node:path';\nexport function readAttachment(storage, name) {\n  return readFile(resolve(storage, name), 'utf8');\n}\n"
+  },
+  {
+    "id": "JS-H6-",
+    "label": "Harici dosya yolunu sınırlama",
+    "filename": "js_h6_negative.js",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import { readFile, realpath } from 'node:fs/promises';\nimport { resolve, sep } from 'node:path';\nexport async function readAttachment(storage, name) {\n  const base = await realpath(storage);\n  const target = await realpath(resolve(base, name));\n  if (!target.startsWith(base + sep)) throw new Error('outside storage');\n  return readFile(target, 'utf8');\n}\n"
+  },
+  {
+    "id": "JV-H1+",
+    "label": "Nesne akışını doğrudan okuma",
+    "filename": "jv_h1_positive.java",
+    "expected": "CWE-502",
+    "suite": "holdout",
+    "source": "import java.io.*;\nclass Upload {\n  Object parse(InputStream file) throws IOException, ClassNotFoundException {\n    return new ObjectInputStream(file).readObject();\n  }\n}\n"
+  },
+  {
+    "id": "JV-H1-",
+    "label": "Nesne akışını doğrudan okuma",
+    "filename": "jv_h1_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.io.*;\nclass Upload {\n  String parse(InputStream file) throws IOException {\n    return new DataInputStream(file).readUTF();\n  }\n}\n"
+  },
+  {
+    "id": "JV-H2+",
+    "label": "Tek kullanımlık kod rastgeleliği",
+    "filename": "jv_h2_positive.java",
+    "expected": "CWE-330",
+    "suite": "holdout",
+    "source": "import java.util.Random;\nclass Recovery {\n  int resetToken() { return new Random().nextInt(1000000); }\n}\n"
+  },
+  {
+    "id": "JV-H2-",
+    "label": "Tek kullanımlık kod rastgeleliği",
+    "filename": "jv_h2_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.security.SecureRandom;\nclass Recovery {\n  int resetToken() { return new SecureRandom().nextInt(1000000); }\n}\n"
+  },
+  {
+    "id": "JV-H3+",
+    "label": "JDBC filtre koşulu",
+    "filename": "jv_h3_positive.java",
+    "expected": "CWE-89",
+    "suite": "holdout",
+    "source": "import java.sql.*;\nclass Catalog {\n  ResultSet fetch(Connection c, String key) throws SQLException {\n    var st = c.createStatement();\n    return st.executeQuery(\"SELECT title FROM items WHERE key = \" + key);\n  }\n}\n"
+  },
+  {
+    "id": "JV-H3-",
+    "label": "JDBC filtre koşulu",
+    "filename": "jv_h3_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.sql.*;\nclass Catalog {\n  ResultSet fetch(Connection c, String key) throws SQLException {\n    var q = c.prepareStatement(\"SELECT title FROM items WHERE key = ?\");\n    q.setString(1, key);\n    return q.executeQuery();\n  }\n}\n"
+  },
+  {
+    "id": "JV-H4+",
+    "label": "HTML yanıt metni",
+    "filename": "jv_h4_positive.java",
+    "expected": "CWE-79",
+    "suite": "holdout",
+    "source": "import java.io.PrintWriter;\nclass Widget {\n  void writeTitle(PrintWriter html, String title) {\n    html.write(\"<h1>\" + title + \"</h1>\");\n  }\n}\n"
+  },
+  {
+    "id": "JV-H4-",
+    "label": "HTML yanıt metni",
+    "filename": "jv_h4_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.io.PrintWriter;\nimport org.apache.commons.text.StringEscapeUtils;\nclass Widget {\n  void writeTitle(PrintWriter html, String title) {\n    html.write(\"<h1>\" + StringEscapeUtils.escapeHtml4(title) + \"</h1>\");\n  }\n}\n"
+  },
+  {
+    "id": "JV-H5+",
+    "label": "Bütünlük özeti algoritması",
+    "filename": "jv_h5_positive.java",
+    "expected": "CWE-327",
+    "suite": "holdout",
+    "source": "import java.security.MessageDigest;\nclass Checks {\n  byte[] integrityCheck(byte[] buffer) throws Exception {\n    MessageDigest d = MessageDigest.getInstance(\"SHA-1\");\n    return d.digest(buffer);\n  }\n}\n"
+  },
+  {
+    "id": "JV-H5-",
+    "label": "Bütünlük özeti algoritması",
+    "filename": "jv_h5_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.security.MessageDigest;\nclass Checks {\n  byte[] integrityCheck(byte[] buffer) throws Exception {\n    MessageDigest d = MessageDigest.getInstance(\"SHA-384\");\n    return d.digest(buffer);\n  }\n}\n"
+  },
+  {
+    "id": "JV-H6+",
+    "label": "Birleştirilen kabuk komutu",
+    "filename": "jv_h6_positive.java",
+    "expected": "CWE-78",
+    "suite": "holdout",
+    "source": "import java.io.IOException;\nclass PrintLabel {\n  Process run(String value) throws IOException {\n    return new ProcessBuilder(\"bash\", \"-c\", \"printf %s \" + value).start();\n  }\n}\n"
+  },
+  {
+    "id": "JV-H6-",
+    "label": "Birleştirilen kabuk komutu",
+    "filename": "jv_h6_negative.java",
+    "expected": null,
+    "suite": "holdout",
+    "source": "import java.io.IOException;\nclass PrintLabel {\n  Process run(String value) throws IOException {\n    return new ProcessBuilder(\"printf\", \"%s\", value).start();\n  }\n}\n"
+  }
+]

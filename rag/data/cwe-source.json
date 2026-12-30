@@ -1,0 +1,11 @@
+{
+  "publisher": "The MITRE Corporation",
+  "version": "5.0",
+  "date": "2026-10-28",
+  "weaknesses": 984,
+  "indexed": 956,
+  "deprecated_excluded": 28,
+  "archive_sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+  "download_page": "https://cwe.mitre.org/data/downloads.html",
+  "terms": "https://cwe.mitre.org/about/termsofuse.html"
+}

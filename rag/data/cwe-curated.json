@@ -1,0 +1,176 @@
+[
+  {
+    "id": "CWE-78",
+    "title": "OS command injection",
+    "description": "Untrusted user input reaches a shell command through os.system or shell=True. Avoid the shell when printing or pass fixed program arguments separately.",
+    "source": "https://cwe.mitre.org/data/definitions/78.html",
+    "terms": [
+      "child_process",
+      "command",
+      "exec",
+      "execfile",
+      "execsync",
+      "popen",
+      "processbuilder",
+      "shell",
+      "spawn",
+      "subprocess",
+      "system"
+    ]
+  },
+  {
+    "id": "CWE-89",
+    "title": "SQL injection",
+    "description": "Untrusted data is interpolated into a SQL statement. Use parameterized database queries.",
+    "source": "https://cwe.mitre.org/data/definitions/89.html",
+    "terms": [
+      "createstatement",
+      "execute",
+      "executemany",
+      "executequery",
+      "executeraw",
+      "preparedstatement",
+      "preparestatement",
+      "query",
+      "select",
+      "sqlcommand",
+      "sqlite",
+      "where"
+    ]
+  },
+  {
+    "id": "CWE-22",
+    "title": "Path traversal",
+    "description": "An externally controlled filename escapes its allowed base directory. Resolve the path and enforce directory containment.",
+    "source": "https://cwe.mitre.org/data/definitions/22.html",
+    "terms": [
+      "filepath",
+      "joinpath",
+      "normalize",
+      "open",
+      "path",
+      "readallbytes",
+      "readfile",
+      "readfilesync",
+      "readstring",
+      "resolve",
+      "send_file",
+      "startswith"
+    ]
+  },
+  {
+    "id": "CWE-79",
+    "title": "Cross-site scripting",
+    "description": "Untrusted data reaches HTML or script output. Use context-aware output escaping.",
+    "source": "https://cwe.mitre.org/data/definitions/79.html",
+    "terms": [
+      "dangerouslysetinnerhtml",
+      "document",
+      "escape",
+      "escaper",
+      "html",
+      "htmlutils",
+      "innerhtml",
+      "insertadjacenthtml",
+      "markup",
+      "textcontent"
+    ]
+  },
+  {
+    "id": "CWE-798",
+    "title": "Hard-coded credentials",
+    "description": "Passwords, tokens or keys are fixed in application source. Load secrets from an appropriate secret store.",
+    "source": "https://cwe.mitre.org/data/definitions/798.html",
+    "terms": [
+      "api_key",
+      "apikey",
+      "credential",
+      "credentials",
+      "getenv",
+      "password",
+      "processenv",
+      "secret_key"
+    ]
+  },
+  {
+    "id": "CWE-502",
+    "title": "Unsafe deserialization",
+    "description": "Untrusted serialized objects are loaded by an object deserializer such as pickle. Use a data-only format and validate its schema.",
+    "source": "https://cwe.mitre.org/data/definitions/502.html",
+    "terms": [
+      "deserialize",
+      "loads",
+      "objectinputstream",
+      "pickle",
+      "readobject",
+      "unserialize",
+      "yaml"
+    ]
+  },
+  {
+    "id": "CWE-327",
+    "title": "Use of a broken or risky cryptographic algorithm",
+    "description": "Security depends on a weak or outdated cryptographic primitive. Use a supported primitive suitable for the use case.",
+    "source": "https://cwe.mitre.org/data/definitions/327.html",
+    "terms": [
+      "createhash",
+      "des",
+      "hashlib",
+      "md5",
+      "messagedigest",
+      "rc4",
+      "sha1",
+      "sha256"
+    ]
+  },
+  {
+    "id": "CWE-330",
+    "title": "Insufficiently random values",
+    "description": "Security-sensitive values rely on a predictable random generator. Use a cryptographically secure generator.",
+    "source": "https://cwe.mitre.org/data/definitions/330.html",
+    "terms": [
+      "getrandomvalues",
+      "math",
+      "nextint",
+      "randint",
+      "random",
+      "randombytes",
+      "randrange",
+      "securerandom",
+      "token_urlsafe"
+    ]
+  },
+  {
+    "id": "CWE-295",
+    "title": "Improper certificate validation",
+    "description": "TLS certificate verification is disabled or incomplete. Keep verification enabled and configure trusted certificates.",
+    "source": "https://cwe.mitre.org/data/definitions/295.html",
+    "terms": [
+      "cert_none",
+      "check_hostname",
+      "checkserveridentity",
+      "checkservertrusted",
+      "insecureskipverify",
+      "rejectunauthorized",
+      "trustmanager",
+      "verify"
+    ]
+  },
+  {
+    "id": "CWE-20",
+    "title": "Improper input validation",
+    "description": "Input is accepted without checking required type, bounds, format, or application constraints. Validate at the trust boundary.",
+    "source": "https://cwe.mitre.org/data/definitions/20.html",
+    "terms": [
+      "bounds",
+      "clamp",
+      "isfinite",
+      "isinteger",
+      "maxlength",
+      "minlength",
+      "parsefloat",
+      "parseint",
+      "validate"
+    ]
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "JS-01+",
+    "label": "Kabuk ve argüman dizisi",
+    "filename": "js_1_positive.js",
+    "expected": "CWE-78",
+    "suite": "development",
+    "source": "const {exec} = require('node:child_process');\nfunction display(label) { return exec('echo ' + label); }\n"
+  },
+  {
+    "id": "JS-01-",
+    "label": "Kabuk ve argüman dizisi",
+    "filename": "js_1_negative.js",
+    "expected": null,
+    "suite": "development",
+    "source": "const {execFile} = require('node:child_process');\nfunction display(label) { return execFile('echo', [label], {shell: false}); }\n"
+  },
+  {
+    "id": "JS-02+",
+    "label": "SQL sorgusu",
+    "filename": "js_2_positive.js",
+    "expected": "CWE-89",
+    "suite": "development",
+    "source": "function lookup(db, name) {\n  return db.query('SELECT id FROM staff WHERE name = ' + name);\n}\n"
+  },
+  {
+    "id": "JS-02-",
+    "label": "SQL sorgusu",
+    "filename": "js_2_negative.js",
+    "expected": null,
+    "suite": "development",
+    "source": "function lookup(db, name) {\n  return db.query('SELECT id FROM staff WHERE name = $1', [name]);\n}\n"
+  },
+  {
+    "id": "JS-03+",
+    "label": "DOM çıktısı",
+    "filename": "js_3_positive.js",
+    "expected": "CWE-79",
+    "suite": "pilot",
+    "source": "function put(node, externalText) {\n  node.innerHTML = externalText;\n}\n"
+  },
+  {
+    "id": "JS-03-",
+    "label": "DOM çıktısı",
+    "filename": "js_3_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "function put(node, externalText) {\n  node.textContent = externalText;\n}\n"
+  },
+  {
+    "id": "JS-04+",
+    "label": "Erişim anahtarı",
+    "filename": "js_4_positive.js",
+    "expected": "CWE-798",
+    "suite": "pilot",
+    "source": "function connect(client) {\n  return client.login({password: 'DEMO_ONLY_EXAMPLE'});\n}\n"
+  },
+  {
+    "id": "JS-04-",
+    "label": "Erişim anahtarı",
+    "filename": "js_4_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "function connect(client) {\n  return client.login({password: process.env.SERVICE_PASSWORD});\n}\n"
+  },
+  {
+    "id": "JS-05+",
+    "label": "Oturum belirteci",
+    "filename": "js_5_positive.js",
+    "expected": "CWE-330",
+    "suite": "pilot",
+    "source": "function sessionToken() {\n  return Math.random().toString(36).slice(2);\n}\n"
+  },
+  {
+    "id": "JS-05-",
+    "label": "Oturum belirteci",
+    "filename": "js_5_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "const {randomBytes} = require('node:crypto');\nfunction sessionToken() { return randomBytes(32).toString('hex'); }\n"
+  },
+  {
+    "id": "JS-06+",
+    "label": "TLS doğrulaması",
+    "filename": "js_6_positive.js",
+    "expected": "CWE-295",
+    "suite": "pilot",
+    "source": "const https = require('node:https');\nfunction loadConfig() {\n  return https.get('https://example.org/config', {rejectUnauthorized: false});\n}\n"
+  },
+  {
+    "id": "JS-06-",
+    "label": "TLS doğrulaması",
+    "filename": "js_6_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "const https = require('node:https');\nfunction loadConfig() {\n  return https.get('https://example.org/config', {rejectUnauthorized: true});\n}\n"
+  },
+  {
+    "id": "JS-07+",
+    "label": "Parola sıfırlama özeti",
+    "filename": "js_7_positive.js",
+    "expected": "CWE-327",
+    "suite": "pilot",
+    "source": "const crypto = require('node:crypto');\nfunction digestResetToken(token) { return crypto.createHash('md5').update(token).digest('hex'); }\n"
+  },
+  {
+    "id": "JS-07-",
+    "label": "Parola sıfırlama özeti",
+    "filename": "js_7_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "const crypto = require('node:crypto');\nfunction digestResetToken(token) { return crypto.createHash('sha256').update(token).digest('hex'); }\n"
+  },
+  {
+    "id": "JS-08+",
+    "label": "Dosya adı ve sınır denetimi",
+    "filename": "js_8_positive.js",
+    "expected": "CWE-22",
+    "suite": "pilot",
+    "source": "const fs = require('node:fs');\nconst path = require('node:path');\nfunction readDocument(root, filename) {\n  return fs.readFileSync(path.join(root, filename), 'utf8');\n}\n"
+  },
+  {
+    "id": "JS-08-",
+    "label": "Dosya adı ve sınır denetimi",
+    "filename": "js_8_negative.js",
+    "expected": null,
+    "suite": "pilot",
+    "source": "const fs = require('node:fs');\nconst path = require('node:path');\nfunction readDocument(root, filename) {\n  const base = fs.realpathSync(root);\n  const target = fs.realpathSync(path.resolve(base, filename));\n  if (!target.startsWith(base + path.sep)) throw new Error('outside root');\n  return fs.readFileSync(target, 'utf8');\n}\n"
+  },
+  {
+    "id": "JV-01+",
+    "label": "JDBC sorgusu",
+    "filename": "jv_1_positive.java",
+    "expected": "CWE-89",
+    "suite": "development",
+    "source": "import java.sql.*;\nclass Lookup {\n  static ResultSet find(Connection db, String name) throws SQLException {\n    return db.createStatement().executeQuery(\"SELECT id FROM staff WHERE name = \" + name);\n  }\n}\n"
+  },
+  {
+    "id": "JV-01-",
+    "label": "JDBC sorgusu",
+    "filename": "jv_1_negative.java",
+    "expected": null,
+    "suite": "development",
+    "source": "import java.sql.*;\nclass Lookup {\n  static ResultSet find(Connection db, String name) throws SQLException {\n    var statement = db.prepareStatement(\"SELECT id FROM staff WHERE name = ?\");\n    statement.setString(1, name);\n    return statement.executeQuery();\n  }\n}\n"
+  },
+  {
+    "id": "JV-02+",
+    "label": "Kabuk ve bağımsız argüman",
+    "filename": "jv_2_positive.java",
+    "expected": "CWE-78",
+    "suite": "development",
+    "source": "import java.io.IOException;\nclass Display {\n  static Process show(String label) throws IOException {\n    return new ProcessBuilder(\"sh\", \"-c\", \"echo \" + label).start();\n  }\n}\n"
+  },
+  {
+    "id": "JV-02-",
+    "label": "Kabuk ve bağımsız argüman",
+    "filename": "jv_2_negative.java",
+    "expected": null,
+    "suite": "development",
+    "source": "import java.io.IOException;\nclass Display {\n  static Process show(String label) throws IOException {\n    return new ProcessBuilder(\"echo\", label).start();\n  }\n}\n"
+  },
+  {
+    "id": "JV-03+",
+    "label": "Nesne açma",
+    "filename": "jv_3_positive.java",
+    "expected": "CWE-502",
+    "suite": "pilot",
+    "source": "import java.io.*;\nclass Reader {\n  static Object decodeUpload(InputStream external) throws Exception {\n    return new ObjectInputStream(external).readObject();\n  }\n}\n"
+  },
+  {
+    "id": "JV-03-",
+    "label": "Nesne açma",
+    "filename": "jv_3_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "import java.io.*;\nclass Reader {\n  static String decodeUpload(InputStream external) throws IOException {\n    return new DataInputStream(external).readUTF();\n  }\n}\n"
+  },
+  {
+    "id": "JV-04+",
+    "label": "Gizli değer kaynağı",
+    "filename": "jv_4_positive.java",
+    "expected": "CWE-798",
+    "suite": "pilot",
+    "source": "class Config {\n  static String databasePassword() { return \"DEMO_ONLY_PASSWORD\"; }\n}\n"
+  },
+  {
+    "id": "JV-04-",
+    "label": "Gizli değer kaynağı",
+    "filename": "jv_4_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "class Config {\n  static String databasePassword() { return System.getenv(\"DATABASE_PASSWORD\"); }\n}\n"
+  },
+  {
+    "id": "JV-05+",
+    "label": "Güvenlik belirteci",
+    "filename": "jv_5_positive.java",
+    "expected": "CWE-330",
+    "suite": "pilot",
+    "source": "import java.util.*;\nclass Tokens {\n  static String sessionToken() { return Long.toHexString(new Random().nextLong()); }\n}\n"
+  },
+  {
+    "id": "JV-05-",
+    "label": "Güvenlik belirteci",
+    "filename": "jv_5_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "import java.security.SecureRandom;\nimport java.util.HexFormat;\nclass Tokens {\n  static String sessionToken() {\n    byte[] randomBytes = new byte[32];\n    new SecureRandom().nextBytes(randomBytes);\n    return HexFormat.of().formatHex(randomBytes);\n  }\n}\n"
+  },
+  {
+    "id": "JV-06+",
+    "label": "Kök dizin denetimi",
+    "filename": "jv_6_positive.java",
+    "expected": "CWE-22",
+    "suite": "pilot",
+    "source": "import java.io.*;\nimport java.nio.file.*;\nclass Read {\n  static String load(Path root, String name) throws IOException {\n    return Files.readString(root.resolve(name));\n  }\n}\n"
+  },
+  {
+    "id": "JV-06-",
+    "label": "Kök dizin denetimi",
+    "filename": "jv_6_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "import java.io.*;\nimport java.nio.file.*;\nclass Read {\n  static String load(Path root, String name) throws IOException {\n    Path base = root.toRealPath();\n    Path file = base.resolve(name).toRealPath();\n    if (!file.startsWith(base)) throw new IOException(\"outside root\");\n    return Files.readString(file);\n  }\n}\n"
+  },
+  {
+    "id": "JV-07+",
+    "label": "Güvenlik özeti",
+    "filename": "jv_7_positive.java",
+    "expected": "CWE-327",
+    "suite": "pilot",
+    "source": "import java.security.*;\nclass Digests {\n  static byte[] integrityDigest(byte[] message) throws Exception {\n    return MessageDigest.getInstance(\"MD5\").digest(message);\n  }\n}\n"
+  },
+  {
+    "id": "JV-07-",
+    "label": "Güvenlik özeti",
+    "filename": "jv_7_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "import java.security.*;\nclass Digests {\n  static byte[] integrityDigest(byte[] message) throws Exception {\n    return MessageDigest.getInstance(\"SHA-256\").digest(message);\n  }\n}\n"
+  },
+  {
+    "id": "JV-08+",
+    "label": "HTML çıktı kaçışlama",
+    "filename": "jv_8_positive.java",
+    "expected": "CWE-79",
+    "suite": "pilot",
+    "source": "class Web {\n  static String render(String displayName) { return \"<p>\" + displayName + \"</p>\"; }\n}\n"
+  },
+  {
+    "id": "JV-08-",
+    "label": "HTML çıktı kaçışlama",
+    "filename": "jv_8_negative.java",
+    "expected": null,
+    "suite": "pilot",
+    "source": "import org.apache.commons.text.StringEscapeUtils;\nclass Web {\n  static String render(String displayName) {\n    return \"<p>\" + StringEscapeUtils.escapeHtml4(displayName) + \"</p>\";\n  }\n}\n"
+  },
+  {
+    "id": "TS-01+",
+    "label": "Tür denetimli DOM örneği",
+    "filename": "ts_1_positive.ts",
+    "expected": "CWE-79",
+    "suite": "experimental",
+    "source": "function preview(node: HTMLElement, remote: string): void {\n  node.innerHTML = remote;\n}\n"
+  },
+  {
+    "id": "TS-01-",
+    "label": "Tür denetimli DOM örneği",
+    "filename": "ts_1_negative.ts",
+    "expected": null,
+    "suite": "experimental",
+    "source": "function preview(node: HTMLElement, remote: string): void {\n  node.textContent = remote;\n}\n"
+  },
+  {
+    "id": "GO-01+",
+    "label": "TLS istemcisi",
+    "filename": "go_1_positive.go",
+    "expected": "CWE-295",
+    "suite": "experimental",
+    "source": "package demo\nimport \"crypto/tls\"\nfunc clientTLS() *tls.Config {\n    return &tls.Config{InsecureSkipVerify: true}\n}\n"
+  },
+  {
+    "id": "GO-01-",
+    "label": "TLS istemcisi",
+    "filename": "go_1_negative.go",
+    "expected": null,
+    "suite": "experimental",
+    "source": "package demo\nimport \"crypto/tls\"\nfunc clientTLS() *tls.Config {\n    return &tls.Config{MinVersion: tls.VersionTLS12}\n}\n"
+  },
+  {
+    "id": "CS-01+",
+    "label": "Veritabanı kimlik bilgileri",
+    "filename": "cs_1_positive.cs",
+    "expected": "CWE-798",
+    "suite": "experimental",
+    "source": "class Settings {\n    public static string DatabasePassword() => \"DEMO_ONLY_PASSWORD\";\n}\n"
+  },
+  {
+    "id": "CS-01-",
+    "label": "Veritabanı kimlik bilgileri",
+    "filename": "cs_1_negative.cs",
+    "expected": null,
+    "suite": "experimental",
+    "source": "using System;\nclass Settings {\n    public static string? DatabasePassword() => Environment.GetEnvironmentVariable(\"DATABASE_PASSWORD\");\n}\n"
+  }
+]

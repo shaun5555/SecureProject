@@ -1,0 +1,138 @@
+[
+  {
+    "id": "S01",
+    "label": "S01",
+    "filename": "fact.py",
+    "expected": "CWE-295",
+    "source": "import requests\n\ndef load_target(url):\n    return requests.post(url, data={}, verify=False)\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S02",
+    "label": "S02",
+    "filename": "control.py",
+    "expected": null,
+    "source": "import requests\n\ndef load_target(url):\n    return requests.post(url, data={}, verify=True)\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S03",
+    "label": "S03",
+    "filename": "lookalike.py",
+    "expected": null,
+    "source": "def help_text():\n    return 'Example spelling: requests.get(url, verify=False)'\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S04",
+    "label": "S04",
+    "filename": "render.py",
+    "expected": null,
+    "source": "from html import escape\n\ndef card(text):\n    return '<span>' + escape(text) + '</span>'\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S05",
+    "label": "S05",
+    "filename": "write.mjs",
+    "expected": "CWE-79",
+    "source": "export function announce(target, message) {\n  target.innerHTML = message;\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S06",
+    "label": "S06",
+    "filename": "read.mjs",
+    "expected": null,
+    "source": "export function announce(target, message) {\n  target.innerText = message;\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S07",
+    "label": "S07",
+    "filename": "help.cjs",
+    "expected": null,
+    "source": "function help() {\n  // target.innerHTML = message;\n  return 'A text-only operations guide';\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S08",
+    "label": "S08",
+    "filename": "tls.cjs",
+    "expected": "CWE-295",
+    "source": "const tls = require('node:tls');\nfunction connect(host) {\n  return tls.connect({host, port:443, rejectUnauthorized:false});\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S09",
+    "label": "S09",
+    "filename": "RandomSource.java",
+    "expected": "CWE-330",
+    "source": "class RandomSource {\n  long nonce() { return new java.util.Random().nextLong(); }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S10",
+    "label": "S10",
+    "filename": "SecureSource.java",
+    "expected": null,
+    "source": "class SecureSource {\n  long nonce() { return new java.security.SecureRandom().nextLong(); }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S11",
+    "label": "S11",
+    "filename": "ArgVector.java",
+    "expected": null,
+    "source": "class ArgVector {\n  Process display(String name) throws Exception {\n    return new ProcessBuilder(\"printf\", \"%s\", name).start();\n  }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S12",
+    "label": "S12",
+    "filename": "StaticQuery.java",
+    "expected": null,
+    "source": "import java.sql.*;\nclass StaticQuery {\n  ResultSet fetch(Connection c, int id) throws SQLException {\n    PreparedStatement st = c.prepareStatement(\"SELECT name FROM employees WHERE id = ?\");\n    st.setInt(1, id);\n    return st.executeQuery();\n  }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S13",
+    "label": "S13 – geliştirmede görülen küçük aralık",
+    "filename": "ShortToken.java",
+    "expected": "CWE-330",
+    "suite": "stress",
+    "source": "class ShortToken {\n  int resetToken() {\n    return new java.security.SecureRandom().nextInt(10);\n  }\n}\n"
+  },
+  {
+    "id": "S14",
+    "label": "Arayüz için sınırlı rastgelelik",
+    "filename": "Theme.java",
+    "expected": null,
+    "suite": "stress",
+    "source": "class Theme {\n  int chooseColorIndex() {\n    return new java.security.SecureRandom().nextInt(10);\n  }\n}\n"
+  },
+  {
+    "id": "S15",
+    "label": "S15",
+    "filename": "Verifier.java",
+    "expected": "CWE-330",
+    "source": "import java.security.SecureRandom;\nclass Verifier {\n  int issueVerificationCode() {\n    return new SecureRandom().nextInt(64);\n  }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S16",
+    "label": "S16",
+    "filename": "Preview.java",
+    "expected": null,
+    "source": "import java.security.SecureRandom;\nclass Preview {\n  int chooseExampleNumber() {\n    return new SecureRandom().nextInt(64);\n  }\n}\n",
+    "suite": "stress"
+  },
+  {
+    "id": "S17",
+    "label": "S17",
+    "filename": "WideCode.java",
+    "expected": null,
+    "source": "class WideCode {\n  long issueVerificationCode() {\n    return new java.security.SecureRandom().nextLong();\n  }\n}\n",
+    "suite": "stress"
+  }
+]
